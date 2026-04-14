@@ -15,7 +15,7 @@ export default function SearchBar({value, onChangeText, colors}) {
         ]}>
         {/* Search Icon */}
         <Icon name="search" size={22} color={colors.text} style={styles.icon} />
-        <TextInput
+<TextInput
           style={[styles.input, {color: colors.text}]}
           placeholder="Search by name..."
           placeholderTextColor={colors.textMuted}
@@ -23,6 +23,8 @@ export default function SearchBar({value, onChangeText, colors}) {
           onChangeText={onChangeText}
           returnKeyType="search"
           clearButtonMode="while-editing"
+          blurOnSubmit={false}
+          onSubmitEditing={() => {}}
           autoCorrect={false}
           autoCapitalize="none"
         />

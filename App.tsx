@@ -2,42 +2,31 @@ import { StyleSheet } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { NavigationContainer } from '@react-navigation/native'
 import { enableScreens } from 'react-native-screens'
-import 'react-native-gesture-handler'
 import React from 'react'
 import { UserProvider } from './src/context/userContext'
+import { ThemeProvider, useTheme } from './src/context/themeContext'
 import AppNavigator from './src/navigation/AppNavigator'
 
 // Enable react-native-screens for better performance
 enableScreens();
 
-const colorScheme = {
-  primary: '#4F6EF7',
-  secondary: '#fff',
-  background: '#fff',
-  headerBg: '#fff',
-  searchBg: '#f5f5f5',
-  border: '#e0e0e0',
-  text: '#000',
-  textMuted: '#999',
-  card: '#fff',
-  surface: '#f9f9f9',
-  surfaceVariant: '#f0f0f5',
-  primaryLight: '#EFF6FF',
-  textSecondary: '#666',
-  shadow: '#000',
-  skeleton: '#E8E8E8',
-  skeletonHighlight: '#F0F0F0',
-  statusBar: 'dark-content',
-};
-
-function App() {
+function AppContent() {
+  const { theme } = useTheme();
   return (
     <NavigationContainer>
       <UserProvider>
-        <AppNavigator colors={colorScheme} />
+        <AppNavigator colors={theme.colors} />
       </UserProvider>
     </NavigationContainer>
-  )
+  );
+}
+
+function App() {
+  return (
+    <ThemeProvider>
+      <AppContent />
+    </ThemeProvider>
+  );
 }
 
 export default App
@@ -45,6 +34,5 @@ export default App
 const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
-    backgroundColor: colorScheme.background,
   },
 })

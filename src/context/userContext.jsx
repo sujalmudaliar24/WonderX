@@ -68,9 +68,8 @@ export function UserProvider({children}) {
   const fetchUsers = useCallback(async () => {
     dispatch({type: ActionTypes.FETCH_START});
     try {
-      const response = await fetch(
-        'https://jsonplaceholder.typicode.com/users',
-      );
+        const apiUrl = process.env.API_URL || 'https://jsonplaceholder.typicode.com/users';
+        const response = await fetch(apiUrl);
       if (!response.ok) {
         throw new Error(`HTTP error! status: ${response.status}`);
       }
